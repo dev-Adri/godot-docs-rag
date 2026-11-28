@@ -14,7 +14,9 @@
 
 </div>
 
-![RAG assistant answering a Godot question in the terminal](docs/screenshots/demo-answer.png)
+<p align="center">
+  <img src="docs/screenshots/demo-answer.png" alt="RAG assistant answering a Godot question in the terminal" width="720">
+</p>
 
 ---
 
@@ -75,19 +77,25 @@ The graph is compiled from [`src/inference.py`](src/inference.py); the diagram a
 
 When the first retrieval is judged insufficient, the query is rewritten and searched again:
 
-![Reformulation and retry loop](docs/screenshots/demo-retry.png)
+<p align="center">
+  <img src="docs/screenshots/demo-retry.png" alt="Reformulation and retry loop" width="720">
+</p>
 
 ### Out-of-scope guardrail
 
 Questions unrelated to Godot are rejected before any vector search:
 
-![Out-of-scope question rejected](docs/screenshots/demo-out-of-scope.png)
+<p align="center">
+  <img src="docs/screenshots/demo-out-of-scope.png" alt="Out-of-scope question rejected" width="720">
+</p>
 
 ### Embedding space (UMAP)
 
 32,983 chunks projected to 2D with UMAP, coloured by heading depth:
 
-![UMAP projection of the embedding space](docs/screenshots/embeddings-umap.png)
+<p align="center">
+  <img src="docs/screenshots/embeddings-umap.png" alt="UMAP projection of the embedding space" width="820">
+</p>
 
 ▶️ A 48-second recording of the terminal assistant is available at [`docs/live_demo.mp4`](docs/live_demo.mp4).
 
