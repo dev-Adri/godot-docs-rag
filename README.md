@@ -209,8 +209,7 @@ godot-docs-rag/
 ├── docs/
 │   ├── screenshots/             # terminal demo + UMAP screenshots
 │   ├── live_demo.mp4            # 48-second terminal recording
-│   ├── architecture.png         # exported LangGraph diagram
-│   └── report.pdf               # full project report (Greek, 8 pages)
+│   └── architecture.png         # exported LangGraph diagram
 ├── requirements.txt
 ├── pyproject.toml               # ruff + pyright config, project metadata
 ├── LICENSE
@@ -267,8 +266,7 @@ When the retry budget was exhausted, the fallback path dropped the chunks it had
 
 ---
 
-## 📄 Report & license
+## 📄 License
 
-- **Full write-up** (Greek): [`docs/report.pdf`](docs/report.pdf) — architecture, prompts, design trade-offs, and evaluation screenshots.
 - **Code:** [MIT](LICENSE).
 - **Godot documentation** is © the Godot Engine contributors, licensed [CC BY 4.0](https://github.com/godotengine/godot-docs/blob/master/LICENSE.txt). It is cloned at runtime and not redistributed here.
