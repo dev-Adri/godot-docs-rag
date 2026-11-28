@@ -28,20 +28,20 @@ from sentence_transformers import SentenceTransformer
 # ---------------------------------------------------------------------------
 # Config
 # ---------------------------------------------------------------------------
-GODOT_DOCS_REPO  = "https://github.com/godotengine/godot-docs.git"
-DOCS_CLONE_DIR   = Path("./godot-docs")
-EMBEDDINGS_DIR   = Path("./embeddings")
+GODOT_DOCS_REPO = "https://github.com/godotengine/godot-docs.git"
+DOCS_CLONE_DIR = Path("./godot-docs")
+EMBEDDINGS_DIR = Path("./embeddings")
 CHROMA_COLLECTION = "godot_docs"
 
 # Chunk size & overlap — chosen via grid-search sweep (see chunk_sweep_results.csv).
 # Sweep range: 128–512 tokens × 0–128 overlap on 69 test queries (200 docs).
 # Winning config: 128 / 32 → hit@5=0.681, MRR=0.612.
 # Note: all-MiniLM-L6-v2 has a 256-token context window — chunks >256 get truncated.
-CHUNK_SIZE_TOKENS = 128    # optimal from sweep
-CHUNK_OVERLAP      = 32    # optimal from sweep
+CHUNK_SIZE_TOKENS = 128  # optimal from sweep
+CHUNK_OVERLAP = 32  # optimal from sweep
 
-EMBEDDING_MODEL    = "all-MiniLM-L6-v2"   # 384-dim, fast, good quality
-TOKENIZER_MODEL     = "cl100k_base"       # works well for code + English
+EMBEDDING_MODEL = "all-MiniLM-L6-v2"  # 384-dim, fast, good quality
+TOKENIZER_MODEL = "cl100k_base"  # works well for code + English
 
 RST_EXTENSIONS = {".rst"}
 
@@ -56,13 +56,9 @@ SKIP_DIRS = {
 }
 
 # Regexes for RST structure ------------------------------------------------
-RST_SECTION_RE   = re.compile(
-    r"^(={3,}|-{3,}|~{3,}|\^{3,}|'{3,}|\"{3,})\s*$"
-)
-RST_TITLE_RE     = re.compile(
-    r"^[=~\-^'\"]{3,}\s*$"
-)
-RST_COMMENT_RE   = re.compile(r"^\s*\.\.\s.*")
+RST_SECTION_RE = re.compile(r"^(={3,}|-{3,}|~{3,}|\^{3,}|'{3,}|\"{3,})\s*$")
+RST_TITLE_RE = re.compile(r"^[=~\-^'\"]{3,}\s*$")
+RST_COMMENT_RE = re.compile(r"^\s*\.\.\s.*")
 RST_DIRECTIVE_RE = re.compile(
     r"^\s*\.\.\s+(code-block|image|figure|note|warning|tip"
     r"|important|seealso|container|admonition|raw|toctree|include"
@@ -142,8 +138,8 @@ def parse_rst(path: Path) -> list[dict]:
 
     lines = raw.splitlines()
     sections: list[dict] = []
-    breadcrumbs: list[str] = []   # stack: [top-level-title, second-level, …]
-    level_stack: list[int] = []   # stack of adornment precedence values
+    breadcrumbs: list[str] = []  # stack: [top-level-title, second-level, …]
+    level_stack: list[int] = []  # stack of adornment precedence values
     current_title = ""
     current_body: list[str] = []
 
@@ -152,13 +148,15 @@ def parse_rst(path: Path) -> list[dict]:
         body_text = "\n".join(current_body).strip()
         body_text = re.sub(r"\n{3,}", "\n\n", body_text)
         if body_text or current_title:
-            sections.append({
-                "title": current_title,
-                "level": len(breadcrumbs),
-                "text": body_text,
-                "source_file": str(path.relative_to(DOCS_CLONE_DIR)),
-                "section_path": " > ".join(breadcrumbs) if breadcrumbs else "(top)",
-            })
+            sections.append(
+                {
+                    "title": current_title,
+                    "level": len(breadcrumbs),
+                    "text": body_text,
+                    "source_file": str(path.relative_to(DOCS_CLONE_DIR)),
+                    "section_path": " > ".join(breadcrumbs) if breadcrumbs else "(top)",
+                }
+            )
         current_body.clear()
 
     i = 0
@@ -212,6 +210,7 @@ def parse_rst(path: Path) -> list[dict]:
 # ===================================================================
 # Global counter to guarantee unique chunk IDs
 _chunk_counter: int = 0
+
 
 def chunk_section(section: dict, tokenizer, chunk_size: int, overlap: int) -> Iterator[dict]:
     """
@@ -288,9 +287,7 @@ def main() -> None:
     # ---- Chunk ----
     all_chunks: list[dict] = []
     for sec in all_sections:
-        all_chunks.extend(
-            chunk_section(sec, tokenizer, CHUNK_SIZE_TOKENS, CHUNK_OVERLAP)
-        )
+        all_chunks.extend(chunk_section(sec, tokenizer, CHUNK_SIZE_TOKENS, CHUNK_OVERLAP))
     log.info("Produced %d chunks", len(all_chunks))
 
     # ---- Embedding model ----
@@ -329,8 +326,8 @@ def main() -> None:
     # Batch upsert (ChromaDB has API limits; 5000 per batch is safe)
     BATCH = 5000
     for i in range(0, len(all_chunks), BATCH):
-        batch = all_chunks[i:i + BATCH]
-        emb_batch = embeddings[i:i + BATCH].tolist()
+        batch = all_chunks[i : i + BATCH]
+        emb_batch = embeddings[i : i + BATCH].tolist()
         ids = [c["chunk_id"] for c in batch]
         metadatas: list[Metadata] = [
             {
@@ -366,8 +363,13 @@ def main() -> None:
     sample_dists = (sample.get("distances") or [[]])[0]
     for doc_id, meta, dist in zip(sample_ids, sample_metas, sample_dists, strict=True):
         meta = meta or {}
-        log.info("  id=%s  file=%s  section=%s  dist=%.4f",
-                 doc_id, meta.get("source_file", "?"), meta.get("title", "?"), dist)
+        log.info(
+            "  id=%s  file=%s  section=%s  dist=%.4f",
+            doc_id,
+            meta.get("source_file", "?"),
+            meta.get("title", "?"),
+            dist,
+        )
 
 
 if __name__ == "__main__":

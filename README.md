@@ -210,7 +210,7 @@ godot-docs-rag/
 │   ├── screenshots/             # terminal demo + UMAP screenshots
 │   ├── live_demo.mp4            # 48-second terminal recording
 │   ├── architecture.png         # exported LangGraph diagram
-│   └── report.pdf               # full university report (Greek, 8 pages)
+│   └── report.pdf               # full project report (Greek, 8 pages)
 ├── requirements.txt
 ├── pyproject.toml               # ruff + pyright config, project metadata
 ├── LICENSE
@@ -272,5 +272,3 @@ When the retry budget was exhausted, the fallback path dropped the chunks it had
 - **Full write-up** (Greek): [`docs/report.pdf`](docs/report.pdf) — architecture, prompts, design trade-offs, and evaluation screenshots.
 - **Code:** [MIT](LICENSE).
 - **Godot documentation** is © the Godot Engine contributors, licensed [CC BY 4.0](https://github.com/godotengine/godot-docs/blob/master/LICENSE.txt). It is cloned at runtime and not redistributed here.
-
-<sub>Developed as a university course project at the Department of Mathematics, University of Patras (course by Prof. Michael N. Vrahatis).</sub>
