@@ -212,6 +212,7 @@ godot-docs-rag/
 │   ├── architecture.png         # exported LangGraph diagram
 │   └── report.pdf               # full university report (Greek, 8 pages)
 ├── requirements.txt
+├── pyproject.toml               # ruff + pyright config, project metadata
 ├── LICENSE
 └── README.md
 ```
