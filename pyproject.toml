@@ -4,7 +4,7 @@ version = "1.0.0"
 description = "A fully local, multi-agent RAG assistant for the Godot Engine documentation"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "Antrilon Islami" }]
+authors = [{ name = "dev-Adri" }]
 
 [build-system]
 requires = ["setuptools>=68"]
