@@ -1,0 +1,34 @@
+[project]
+name = "godot-docs-rag"
+version = "1.0.0"
+description = "A fully local, multi-agent RAG assistant for the Godot Engine documentation"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "dev-Adri" }]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = []
+
+# ── Type checking ────────────────────────────────────────────────────
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+reportMissingImports = "warning"
+reportMissingTypeStubs = false
+
+# ── Linting ──────────────────────────────────────────────────────────
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM"]
+ignore = [
+    "E501",   # long f-strings in the sweep report tables
+    "SIM105", # contextlib.suppress is not always clearer in the pipeline code
+    "B905",   # zip(strict=) is used where the lists are known to be equal
+]

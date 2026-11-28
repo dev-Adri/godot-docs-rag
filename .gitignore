@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Local data & generated artifacts (created by the scripts, never committed)
+/godot-docs/                 # cloned godotengine/godot-docs repository
+/embeddings/                 # ChromaDB persistent store
+/embeddings_sweep/           # scratch store used by optimize_chunks.py
+/embeddings_viz.html
+/embeddings_viz.png
+/chunk_sweep.html
+/chunk_sweep.png
+/chunk_sweep_results.csv
+/graph_ascii.txt
+/graph_mermaid.md
+/graph_diagram.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
